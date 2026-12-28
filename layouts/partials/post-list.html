@@ -1,0 +1,10 @@
+{{ $posts := . }}
+{{ if $posts }}
+  <div class="post-list">
+    {{ range $posts }}
+      {{ partial "post-card.html" . }}
+    {{ end }}
+  </div>
+{{ else }}
+  <p class="empty-state">No posts yet.</p>
+{{ end }}

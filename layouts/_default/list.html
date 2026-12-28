@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="wrap page-shell">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}
+      <p class="page-lead">{{ . }}</p>
+    {{ end }}
+    {{ if .Content }}
+      <div class="prose">{{ .Content }}</div>
+    {{ end }}
+  </header>
+  {{ $pages := .Pages }}
+  {{ if eq .RelPermalink "/writing/" }}
+    {{ $pages = where site.RegularPages "Section" "ne" "" }}
+  {{ end }}
+  {{ partial "post-list.html" $pages }}
+</section>
+{{ end }}
