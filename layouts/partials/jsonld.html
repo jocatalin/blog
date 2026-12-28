@@ -1,0 +1,42 @@
+{{ $avatar := site.Params.avatar | absURL }}
+{{ $ogImage := site.Params.ogImage | absURL }}
+{{ $home := "" | absURL }}
+{{ if .IsHome }}
+  {{ $person := dict
+    "@type" "Person"
+    "@id" (printf "%s#person" $home)
+    "name" site.Params.author
+    "url" $home
+    "image" $avatar
+    "jobTitle" site.Params.jobTitle
+    "description" site.Params.description
+    "knowsAbout" (slice "Local AI" "AI engineering" "Ops" "SRE" "Cloud native" "Sovereign cloud" "Entrepreneurship" "Co-op consulting")
+    "sameAs" (slice site.Params.social.linkedin site.Params.social.x site.Params.social.github site.Params.social.fikaworks)
+  }}
+  {{ $website := dict
+    "@type" "WebSite"
+    "@id" (printf "%s#website" $home)
+    "name" site.Title
+    "url" $home
+    "description" site.Params.description
+    "inLanguage" "en"
+    "publisher" (dict "@id" (printf "%s#person" $home))
+  }}
+  {{ $graph := dict "@context" "https://schema.org" "@graph" (slice $person $website) }}
+  <script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{ else if and .IsPage (ne .Type "about") (ne .Layout "about") (ne .Kind "404") }}
+  {{ $post := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" ((or .Description .Params.description .Summary) | plainify)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ((or .Lastmod .Date).Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" "en"
+    "mainEntityOfPage" .Permalink
+    "image" $ogImage
+    "author" (dict "@type" "Person" "name" site.Params.author "url" $home)
+    "publisher" (dict "@type" "Person" "name" site.Params.author "url" $home)
+  }}
+  <script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+{{ end }}

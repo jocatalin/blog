@@ -22,6 +22,7 @@ The site is deployed on Netlify from the `master` branch.
 
 ## Content
 
-- Posts live in `content/tech-event/`, `content/blogpost/`, and `content/book-review/`
+- Posts live in `content/` under a section such as `writing/`
 - About page: `content/about-me.md` (`/about-me/`)
-- Existing URLs are kept as they are
+- Writing index: `content/writing/_index.md` (`/writing/`)
+- Old meetup URLs under `/tech-event/` redirect to the homepage

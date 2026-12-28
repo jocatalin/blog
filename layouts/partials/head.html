@@ -1,21 +1,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ $title := .Title }}
+{{ $desc := or .Description .Params.description site.Params.description }}
 {{ if .IsHome }}
-  {{ $title = site.Title }}
+  {{ $title = printf "%s · %s" site.Title site.Params.headline }}
+  {{ $desc = site.Params.description }}
+{{ else if eq .Kind "404" }}
+  {{ $title = printf "Page not found · %s" site.Title }}
+  {{ $desc = "This page is not on jocatalin.com. Use the links to go back to Home, Writing, or About." }}
 {{ else }}
   {{ $title = printf "%s · %s" .Title site.Title }}
+  {{ if and (not .Description) (not .Params.description) }}
+    {{ if .Summary }}
+      {{ $desc = .Summary | plainify | truncate 160 }}
+    {{ else if or (eq .Kind "taxonomy") (eq .Kind "term") }}
+      {{ $desc = printf "%s on the %s site, covering local AI, sovereign cloud, and building." .Title site.Params.author }}
+    {{ end }}
+  {{ end }}
 {{ end }}
 <title>{{ $title }}</title>
-{{ $desc := or .Description .Params.description site.Params.description }}
-{{ if and (not .Description) (not .Params.description) (not .IsHome) .Summary }}
-  {{ $desc = .Summary | plainify | truncate 160 }}
-{{ end }}
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="theme-color" content="#1c2638">
+{{ if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{ else }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{ end }}
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "/index.xml" | absURL }}">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "/sitemap.xml" | absURL }}">
+<link rel="describedby" href="{{ "/llms.txt" | absURL }}">
 
 <link rel="icon" href="{{ "/favicon.ico" | relURL }}" sizes="any">
 <link rel="icon" type="image/png" href="{{ "/favicon-32.png" | relURL }}" sizes="32x32">
@@ -23,20 +37,27 @@
 
 {{ $ogImage := site.Params.ogImage | absURL }}
 {{ $ogType := "website" }}
-{{ if .IsPage }}{{ $ogType = "article" }}{{ end }}
+{{ if and .IsPage (ne .Type "about") (ne .Layout "about") }}{{ $ogType = "article" }}{{ end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:type" content="{{ $ogType }}">
 <meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="{{ site.Params.author }}, {{ site.Params.headline }}">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@{{ site.Params.twitter }}">
 <meta name="twitter:creator" content="@{{ site.Params.twitter }}">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
+<meta name="twitter:image:alt" content="{{ site.Params.author }}, {{ site.Params.headline }}">
+
+{{ partial "jsonld.html" . }}
 
 <script>
   (function () {
@@ -48,7 +69,9 @@
   })();
 </script>
 
-<link rel="preload" href="{{ "/fonts/Inter-Regular.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="{{ "/fonts/Inter-SemiBold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{{ "/css/main.css" | relURL }}">
-<link rel="stylesheet" href="{{ "/css/chroma.css" | relURL }}">
+<link rel="preload" href="{{ "/fonts/Inter-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "/fonts/Inter-SemiBold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{ $chroma := resources.Get "css/chroma.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<link rel="stylesheet" href="{{ $chroma.RelPermalink }}" integrity="{{ $chroma.Data.Integrity }}">

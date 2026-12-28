@@ -1,0 +1,8 @@
+{{ $class := .class }}
+{{ $alt := .alt }}
+{{ $width := .width }}
+{{ $height := .height }}
+<picture>
+  <source srcset="{{ "/images/avatar.webp" | relURL }}" type="image/webp">
+  <img {{ with $class }}class="{{ . }}" {{ end }}src="{{ "/images/avatar.jpg" | relURL }}" alt="{{ $alt }}" width="{{ $width }}" height="{{ $height }}" decoding="async">
+</picture>

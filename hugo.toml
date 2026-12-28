@@ -44,8 +44,9 @@ timeZone = "Europe/Amsterdam"
   subtitle = "Sovereign Cloud · Entrepreneurship · Co-op Consulting"
   intro = "Moving from ops, SRE, and cloud native into AI engineering. I write about local AI, sovereign cloud, bootstrapping side hustles, and running FikaWorks, a tech co-op of freelance engineers."
   avatar = "/images/avatar.jpg"
-  ogImage = "/images/og.jpg"
+  ogImage = "/og-image.png"
   twitter = "JoCatalin"
+  jobTitle = "AI engineering, ops, and SRE"
 
 [params.social]
   x = "https://x.com/JoCatalin"

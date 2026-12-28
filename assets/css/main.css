@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/Inter-Regular.ttf") format("truetype");
+  src: url("/fonts/Inter-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/Inter-Italic.ttf") format("truetype");
+  src: url("/fonts/Inter-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/Inter-Medium.ttf") format("truetype");
+  src: url("/fonts/Inter-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/Inter-SemiBold.ttf") format("truetype");
+  src: url("/fonts/Inter-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/Inter-Bold.ttf") format("truetype");
+  src: url("/fonts/Inter-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -40,7 +40,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("/fonts/JetBrainsMono-Regular.ttf") format("truetype");
+  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -48,7 +48,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("/fonts/JetBrainsMono-Bold.ttf") format("truetype");
+  src: url("/fonts/JetBrainsMono-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -188,6 +188,10 @@ a:hover {
   color: var(--text);
 }
 
+.brand picture {
+  display: inline-flex;
+}
+
 .brand-avatar {
   width: 36px;
   height: 36px;
@@ -261,14 +265,7 @@ a:hover {
 }
 
 .hero {
-  padding: 1.5rem 0 3rem;
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) auto;
-  gap: 2.5rem;
-  align-items: center;
+  padding: 1.75rem 0 3.25rem;
 }
 
 .eyebrow {
@@ -288,6 +285,13 @@ a:hover {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 1.25rem;
 }
 
 .hero-title {
@@ -316,18 +320,16 @@ a:hover {
   color: var(--text);
 }
 
-.hero-portrait img,
+.about-hero picture {
+  display: block;
+}
+
 .about-portrait {
   display: block;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--accent);
   box-shadow: var(--shadow);
-}
-
-.hero-portrait img {
-  width: min(280px, 70vw);
-  height: min(280px, 70vw);
 }
 
 .social-links {
@@ -416,6 +418,21 @@ a:hover {
 .empty-state {
   margin: 0;
   color: var(--muted);
+}
+
+.empty-state-card {
+  padding: 1.4rem 1.35rem;
+  background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.empty-state-title {
+  margin: 0 0 0.45rem;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .post-meta {
@@ -588,18 +605,8 @@ a:hover {
 }
 
 @media (max-width: 800px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    justify-items: start;
-  }
-
-  .hero-portrait {
-    order: -1;
-  }
-
-  .hero-portrait img {
-    width: 168px;
-    height: 168px;
+  .hero {
+    padding: 0.75rem 0 2.5rem;
   }
 
   .about-hero {
