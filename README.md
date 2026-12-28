@@ -1,6 +1,27 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/b2c14faf-83e4-4b4f-a2dd-e320a15d62a8/deploy-status)](https://app.netlify.com/sites/jocatalin/deploys)
-# personal blog
-#tech #book-reviews #entrepreneurship
-[jocatalin.com](https://jocatalin/com) | blog
-Hosted on [netlify](netlify.com)
+# Catalin Jora
 
+Personal site and writing at [jocatalin.com](https://jocatalin.com).
+
+Local AI, ops to AI engineering, sovereign cloud, entrepreneurship, and co-op consulting.
+
+## Local development
+
+Requires [Hugo](https://gohugo.io/) 0.173.2 or newer.
+
+```bash
+hugo server
+```
+
+Production build:
+
+```bash
+hugo --gc --minify
+```
+
+The site is deployed on Netlify from the `master` branch.
+
+## Content
+
+- Posts live in `content/tech-event/`, `content/blogpost/`, and `content/book-review/`
+- About page: `content/about-me.md` (`/about-me/`)
+- Existing URLs are kept as they are

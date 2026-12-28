@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="wrap about-shell">
+  <div class="about-hero">
+    <img class="about-portrait" src="{{ site.Params.avatar | relURL }}" alt="Portrait of {{ site.Params.author }}" width="168" height="168">
+    <div>
+      <p class="eyebrow">{{ site.Params.headline }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="page-lead">{{ site.Params.subtitle }}</p>
+    </div>
+  </div>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

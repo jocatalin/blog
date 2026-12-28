@@ -1,0 +1,54 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := .Title }}
+{{ if .IsHome }}
+  {{ $title = site.Title }}
+{{ else }}
+  {{ $title = printf "%s · %s" .Title site.Title }}
+{{ end }}
+<title>{{ $title }}</title>
+{{ $desc := or .Description .Params.description site.Params.description }}
+{{ if and (not .Description) (not .Params.description) (not .IsHome) .Summary }}
+  {{ $desc = .Summary | plainify | truncate 160 }}
+{{ end }}
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="theme-color" content="#1c2638">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "/index.xml" | absURL }}">
+
+<link rel="icon" href="{{ "/favicon.ico" | relURL }}" sizes="any">
+<link rel="icon" type="image/png" href="{{ "/favicon-32.png" | relURL }}" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | relURL }}">
+
+{{ $ogImage := site.Params.ogImage | absURL }}
+{{ $ogType := "website" }}
+{{ if .IsPage }}{{ $ogType = "article" }}{{ end }}
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:alt" content="{{ site.Params.author }}, {{ site.Params.headline }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@{{ site.Params.twitter }}">
+<meta name="twitter:creator" content="@{{ site.Params.twitter }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      var theme = stored === "light" || stored === "dark" ? stored : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preload" href="{{ "/fonts/Inter-Regular.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="{{ "/fonts/Inter-SemiBold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="{{ "/css/main.css" | relURL }}">
+<link rel="stylesheet" href="{{ "/css/chroma.css" | relURL }}">
