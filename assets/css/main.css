@@ -265,14 +265,7 @@ a:hover {
 }
 
 .hero {
-  padding: 1.5rem 0 3rem;
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) auto;
-  gap: 2.5rem;
-  align-items: center;
+  padding: 1.75rem 0 3.25rem;
 }
 
 .eyebrow {
@@ -327,23 +320,16 @@ a:hover {
   color: var(--text);
 }
 
-.hero-portrait picture,
 .about-hero picture {
   display: block;
 }
 
-.hero-portrait img,
 .about-portrait {
   display: block;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--accent);
   box-shadow: var(--shadow);
-}
-
-.hero-portrait img {
-  width: min(280px, 70vw);
-  height: min(280px, 70vw);
 }
 
 .social-links {
@@ -619,18 +605,8 @@ a:hover {
 }
 
 @media (max-width: 800px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    justify-items: start;
-  }
-
-  .hero-portrait {
-    order: -1;
-  }
-
-  .hero-portrait img {
-    width: 168px;
-    height: 168px;
+  .hero {
+    padding: 0.75rem 0 2.5rem;
   }
 
   .about-hero {
