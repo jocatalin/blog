@@ -6,10 +6,12 @@
       <h1 class="hero-title">{{ site.Params.headline }}</h1>
       <p class="hero-subtitle">{{ site.Params.subtitle }}</p>
       <p class="hero-intro">{{ site.Params.intro }}</p>
-      {{ partial "social.html" . }}
+      <nav aria-label="Social">
+        {{ partial "social.html" . }}
+      </nav>
     </div>
     <div class="hero-portrait">
-      <img src="{{ site.Params.avatar | relURL }}" alt="Portrait of {{ site.Params.author }}" width="280" height="280">
+      <img src="{{ site.Params.avatar | relURL }}" alt="Portrait of {{ site.Params.author }}" width="280" height="280" decoding="async">
     </div>
   </div>
 </section>

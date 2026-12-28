@@ -14,3 +14,170 @@
 
 [context.branch-deploy]
   command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
+
+# Old meetup and draft URLs now land on the homepage.
+[[redirects]]
+  from = "/tech-event/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tech-event"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tech-event/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogpost/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogpost"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogpost/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book-review/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book-review"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book-review/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tags/meetup"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tags/meetup/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tags/tech-events"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tags/tech-events/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/images/og.jpg"
+  to = "/og-image.png"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-XSS-Protection = "0"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/og-image.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/favicon-32.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/icon-192.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/index.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/writing/index.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"

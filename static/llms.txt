@@ -1,0 +1,33 @@
+# Catalin Jora
+
+> Personal site of Catalin Jora. He is moving from ops, SRE, and cloud native work into AI engineering, with a focus on local AI, sovereign cloud, entrepreneurship, and co-op consulting.
+
+Base URL: https://jocatalin.com/
+
+Catalin Jora is a software engineer based in the Netherlands. He writes about local AI, sovereign cloud, bootstrapping side projects, and the practical side of building. He is a Board Director at FikaWorks Coop, a tech co-op of freelance engineers.
+
+Core focus areas:
+- Local AI
+- Ops, SRE, and cloud native to AI engineering
+- Sovereign cloud
+- Entrepreneurship and side projects
+- Co-op consulting
+
+## Key pages
+
+- [Home](https://jocatalin.com/): Current positioning, focus areas, and latest writing
+- [Writing](https://jocatalin.com/writing/): Notes on local AI, sovereign cloud, ops, and building
+- [About](https://jocatalin.com/about-me/): Background, current work, and how to find him
+- [RSS](https://jocatalin.com/index.xml): Feed of published writing
+
+## Official profiles
+
+- [X](https://x.com/JoCatalin): @JoCatalin
+- [LinkedIn](https://www.linkedin.com/in/jocatalin/): Catalin Jora
+- [GitHub](https://github.com/jocatalin): jocatalin
+- [FikaWorks](https://fika.works): FikaWorks Coop
+
+## Optional
+
+- [Sitemap](https://jocatalin.com/sitemap.xml): Machine-readable list of site pages
+- [Robots](https://jocatalin.com/robots.txt): Crawler access rules

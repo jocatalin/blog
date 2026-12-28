@@ -1,6 +1,8 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="copyright">© 2019-{{ now.Year }} {{ site.Params.author }}</p>
-    {{ partial "social.html" . }}
+    <nav aria-label="Social">
+      {{ partial "social.html" . }}
+    </nav>
   </div>
 </footer>
