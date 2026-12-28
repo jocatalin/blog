@@ -11,7 +11,7 @@
       </nav>
     </div>
     <div class="hero-portrait">
-      <img src="{{ site.Params.avatar | relURL }}" alt="Portrait of {{ site.Params.author }}" width="280" height="280" decoding="async">
+      {{ partial "avatar.html" (dict "alt" (printf "Portrait of %s" site.Params.author) "width" 280 "height" 280) }}
     </div>
   </div>
 </section>

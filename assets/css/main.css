@@ -188,6 +188,10 @@ a:hover {
   color: var(--text);
 }
 
+.brand picture {
+  display: inline-flex;
+}
+
 .brand-avatar {
   width: 36px;
   height: 36px;
@@ -321,6 +325,11 @@ a:hover {
   max-width: 40rem;
   margin: 1.25rem 0 0;
   color: var(--text);
+}
+
+.hero-portrait picture,
+.about-hero picture {
+  display: block;
 }
 
 .hero-portrait img,

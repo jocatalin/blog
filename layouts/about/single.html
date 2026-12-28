@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="wrap about-shell">
   <div class="about-hero">
-    <img class="about-portrait" src="{{ site.Params.avatar | relURL }}" alt="Portrait of {{ site.Params.author }}" width="168" height="168" decoding="async">
+    {{ partial "avatar.html" (dict "class" "about-portrait" "alt" (printf "Portrait of %s" site.Params.author) "width" 168 "height" 168) }}
     <div>
       <p class="eyebrow">{{ site.Params.headline }}</p>
       <h1>{{ .Title }}</h1>
